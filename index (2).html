@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Выжить в 1997: Азиатский кризис</title>
+<style> :root { --bg: #0f172a;
+--card: #1e293b;
+--text: #f8fafc;
+--muted: #94a3b8;
+--accent: #3b82f6;
+--accent-hover: #2563eb;
+--danger: #ef4444;
+--success: #10b981;
+--warning: #f59e0b;
+}
+* { box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+body { background: var(--bg);
+color: var(--text);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 16px;
+user-select: none;
+}
+.container { width: 100%;
+max-width: 460px;
+background: var(--card);
+border-radius: 20px;
+padding: 24px 20px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+border: 1px solid rgba(255,255,255,0.08);
+}
+.screen { display: none;
+}
+.screen.active { display: block;
+animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn { from { opacity: 0;
+transform: translateY(6px);
+}
+to { opacity: 1;
+transform: translateY(0);
+}
+}
+h1 { font-size: 24px;
+line-height: 1.25;
+margin-bottom: 10px;
+font-weight: 800;
+}
+p { color: var(--muted);
+font-size: 15px;
+line-height: 1.5;
+margin-bottom: 20px;
+}
+.badge { display: inline-block;
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 12px;
+font-weight: 700;
+text-transform: uppercase;
+letter-spacing: 0.5px;
+margin-bottom: 12px;
+background: rgba(59, 130, 246, 0.15);
+color: #60a5fa;
+}
+input[type="text"] { width: 100%;
+padding: 14px 16px;
+border-radius: 12px;
+border: 2px solid #334155;
+background: #0f172a;
+color: #fff;
+font-size: 16px;
+margin-bottom: 16px;
+outline: none;
+}
+input[type="text"]:focus { border-color: var(--accent);
+}
+.btn { width: 100%;
+padding: 15px;
+border: none;
+border-radius: 12px;
+background: var(--accent);
+color: #fff;
+font-size: 16px;
+font-weight: 700;
+cursor: pointer;
+transition: transform 0.1s, background 0.15s;
+}
+.btn:active { transform: scale(0.98);
+}
+.top-bar { display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+font-size: 14px;
+font-weight: 700;
+}
+.level-tag { padding: 4px 10px;
+border-radius: 8px;
+font-size: 12px;
+}
+.lvl-1 { background: rgba(16, 185, 129, 0.15);
+color: #34d399;
+}
+.lvl-2 { background: rgba(245, 158, 11, 0.15);
+color: #fbbf24;
+}
+.lvl-3 { background: rgba(239, 68, 68, 0.15);
+color: #f87171;
+}
+.timer-wrap { width: 100%;
+height: 8px;
+background: #0f172a;
+border-radius: 999px;
+overflow: hidden;
+margin-bottom: 18px;
+}
+.timer-bar { height: 100%;
+width: 100%;
+background: var(--accent);
+transition: width 0.1s linear, background-color 0.2s;
+}
+.question-text { font-size: 18px;
+font-weight: 700;
+line-height: 1.4;
+margin-bottom: 20px;
+min-height: 76px;
+}
+.options { display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.opt-btn { width: 100%;
+text-align: left;
+padding: 14px 16px;
+border-radius: 12px;
+background: #0f172a;
+border: 1.5px solid #334155;
+color: var(--text);
+font-size: 15px;
+font-weight: 600;
+line-height: 1.35;
+cursor: pointer;
+transition: border-color 0.15s, background 0.15s;
+}
+.opt-btn:active { background: #1e293b;
+border-color: var(--accent);
+}
+.end-box { text-align: center;
+padding: 10px 0;
+}
+.big-icon { font-size: 56px;
+margin-bottom: 12px;
+display: block;
+}
+.dead-title { color: var(--danger);
+font-size: 28px;
+font-weight: 900;
+margin-bottom: 8px;
+}
+.win-title { color: var(--success);
+font-size: 28px;
+font-weight: 900;
+margin-bottom: 8px;
+}
+.stat-card { background: #0f172a;
+border-radius: 14px;
+padding: 16px;
+margin: 18px 0;
+border: 1px solid #334155;
+}
+.stat-row { display: flex;
+justify-content: space-between;
+padding: 6px 0;
+font-size: 15px;
+border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.stat-row:last-child { border-bottom: none;
+}
+.stat-val { font-weight: 800;
+color: #fff;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<!-- ЭКРАН СТАРТА -->
+<div id="start-screen" class="screen active">
+<span class="badge">Макроэкономика • Группа 5</span>
+<h1>Выжить в 1997-м</h1>
+<p>Игра на выбывание по Азиатскому финансовому кризису. 32 вопроса на возрастание сложности. На каждый ответ — <b>12 секунд</b>. Одна ошибка — мгновенный вылет.</p>
+<input type="text" id="player-name" placeholder="Введи своё имя и фамилию" maxlength="30">
+<button class="btn" onclick="startGame()">Войти в игру</button>
+</div>
+<!-- ЭКРАН ИГРЫ -->
+<div id="game-screen" class="screen">
+<div class="top-bar">
+<span id="q-counter">Вопрос 1 / 32</span>
+<span id="lvl-badge" class="level-tag lvl-1">Разминка</span>
+<span id="time-num">12.0с</span>
+</div>
+<div class="timer-wrap"><div id="timer-bar" class="timer-bar"></div></div>
+<div id="question-text" class="question-text"></div>
+<div id="options-box" class="options"></div>
+</div>
+<!-- ЭКРАН ВЫБЫВАНИЯ -->
+<div id="dead-screen" class="screen">
+<div class="end-box">
+<span class="big-icon">💀</span>
+<div class="dead-title" onclick="secretReset()">ВЫ ВЫБЫЛИ</div>
+<p id="dead-reason">Неверный ответ. Вы покидаете игру.</p>
+<div class="stat-card">
+<div class="stat-row"><span>Игрок:</span><span class="stat-val" id="dead-name">—</span></div>
+<div class="stat-row"><span>Пройдено раундов:</span><span class="stat-val" id="dead-score">0 из 32</span></div>
+<div class="stat-row"><span>Верный ответ был:</span><span class="stat-val" id="dead-correct" style="color:#34d399;
+text-align:right;
+max-width:60%;">—</span></div>
+</div>
+<p style="font-size:13px;
+margin-bottom:0;">Поднимите руку или уберите телефон — ждём последнего выжившего!</p>
+</div>
+</div>
+<!-- ЭКРАН ПОБЕДЫ -->
+<div id="win-screen" class="screen">
+<div class="end-box">
+<span class="big-icon">🏆</span>
+<div class="win-title">ВЫ ПРОШЛИ ВСЁ!</div>
+<p>Вы ответили правильно на все 32 вопроса без единой ошибки!</p>
+<div class="stat-card">
+<div class="stat-row"><span>Чемпион:</span><span class="stat-val" id="win-name">—</span></div>
+<div class="stat-row"><span>Результат:</span><span class="stat-val" style="color:#34d399">32 / 32</span></div>
+<div class="stat-row"><span>Общее время:</span><span class="stat-val" id="win-time" style="color:#fbbf24">0.00 сек</span></div>
+</div>
+<p style="font-size:13px;
+margin-bottom:0;">Покажите этот экран ведущим для фиксации победы!</p>
+</div>
+</div>
+</div>
+<script> const questions = [ { q: "В каком году начался Азиатский финансовый кризис?", opts: ["1995", "1997", "1999", "2001"], a: 1 }, { q: "С какой страны началась острая фаза кризиса в июле 1997 года?", opts: ["Южная Корея", "Индонезия", "Таиланд", "Япония"], a: 2 }, { q: "Как называлась национальная валюта Таиланда, с обвала которой всё началось?", opts: ["Вона", "Ринггит", "Рупия", "Бат"], a: 3 }, { q: "К какой мировой валюте были жестко привязаны валюты азиатских стран до кризиса?", opts: ["К немецкой марке", "К доллару США", "К японской иене", "К фунту стерлингов"], a: 1 }, { q: "Какая международная организация выделяла многомиллиардные кредиты спасения азиатским странам?", opts: ["ВТО", "МВФ", "ОПЕК", "ЮНЕСКО"], a: 1 }, { q: "Как называлось быстрое распространение паники с Таиланда на соседние страны?", opts: ["Эффект домино", "Эффект бабочки", "Эффект Веблена", "Эффект храповика"], a: 0 }, { q: "Какая из этих стран НЕ входила в число главных пострадавших от кризиса 1997 г.?", opts: ["Южная Корея", "Индонезия", "Малайзия", "Швейцария"], a: 3 }, { q: "Что произошло с курсами национальных валют пострадавших стран во время кризиса?", opts: ["Резкая ревальвация (рост)", "Резкая девальвация (обвал)", "Они остались неизменными", "Перешли на золотой стандарт"], a: 1 }, { q: "Какой известный финансист и его фонд активно атаковали тайский бат в 1997 году?", opts: ["Уоррен Баффет", "Джордж Сорос", "Рэй Далио", "Билл Гейтс"], a: 1 }, { q: "Какого числа Таиланд официально отпустил курс бата в свободное плавание?", opts: ["2 июля 1997 г.", "1 января 1997 г.", "31 декабря 1997 г.", "17 августа 1998 г."], a: 0 }, { q: "Почему девальвация местных валют мгновенно разорила тысячи азиатских компаний?", opts: ["Выросли налоги на экспорт", "Их долги были в долларах, а выручка в местной валюте", "Запретили импорт сырья", "Упали ставки по кредитам"], a: 1 }, { q: "Валюта какой страны пострадала сильнее всех, потеряв около 80% стоимости?", opts: ["Индонезии (рупия)", "Южной Кореи (вона)", "Малайзии (ринггит)", "Филиппин (песо)"], a: 0 }, { q: "Какая страна отказалась от кредитов МВФ и ввела жесткий контроль за движением капитала?", opts: ["Южная Корея", "Таиланд", "Малайзия", "Индонезия"], a: 2 }, { q: "Что такое «горячие деньги» (hot money), ставшие одной из причин кризиса?", opts: ["Фальшивые банкноты", "Краткосрочный спекулятивный иностранный капитал", "Деньги от продажи нефти", "Бюджетные дотации"], a: 1 }, { q: "Какой внутренний рынок был сильнее всего перегрет «пузырями» перед кризисом?", opts: ["Рынок сельхозтехники", "Рынок недвижимости и акций", "Рынок золота", "Рынок госзакупок"], a: 1 }, { q: "Какое требование МВФ обычно выдвигал в обмен на кредиты спасения?", opts: ["Снизить налоги и раздать деньги", "Повысить процентные ставки и урезать госрасходы", "Национализировать все заводы", "Зафиксировать курс к рублю"], a: 1 }, { q: "Какой президент Индонезии ушел в отставку в мае 1998 года на фоне кризиса и протестов?", opts: ["Сукарно", "Сухарто", "Махатхир Мохамад", "Ким Дэ Чжун"], a: 1 }, { q: "Как назывались крупные семейные финансово-промышленные конгломераты в Южной Корее?", opts: ["Дзайбацу", "Чеболи", "Картели", "Синдикаты"], a: 1 }, { q: "На сколько примерно процентов упал ВВП Индонезии по итогам 1998 года?", opts: ["На 1–2%", "На 13%", "На 45%", "Не упал вообще"], a: 1 }, { q: "Какое событие в России в августе 1998 года стало прямым глобальным эхом Азиатского кризиса?", opts: ["Введение евро", "Технический дефолт по ГКО и девальвация рубля", "Приватизация", "Вступление в ВТО"], a: 1 }, { q: "Какой макроэкономический принцип нарушали азиатские страны, держа фикс. курс при открытом капитале?", opts: ["Закон Оукена", "Невозможную троицу (трилемму Манделла—Флеминга)", "Кривую Филлипса", "Правило Тейлора"], a: 1 }, { q: "Как звали премьер-министра Малайзии, бросившего вызов МВФ в 1998 году?", opts: ["Ли Куан Ю", "Махатхир Мохамад", "Пак Чон Хи", "Таксин Чинават"], a: 1 }, { q: "Как назывался хедж-фонд Джорджа Сороса, игравший на понижение тайского бата?", opts: ["Quantum Fund", "Bridgewater", "Renaissance", "BlackRock"], a: 0 }, { q: "Какой термин описывает тесную связь бизнеса и власти в Азии, породившую бесконтрольные кредиты?", opts: ["Клановый (кумовской) капитализм", "Военный коммунизм", "Меркантилизм", "Физиократия"], a: 0 }, { q: "Почему укрепление доллара США в 1995–1997 гг. ударило по экспорту азиатских стран?", opts: ["Доллар запретили в Азии", "Из-за привязки к доллару их валюты тоже дорожали, делая экспорт дорогим", "США ввели эмбарго", "Выросла цена доставки морем"], a: 1 }, { q: "Какой примерно общий объем международной помощи (МВФ и других кредиторов) был объявлен для Таиланда, Индонезии и Южной Кореи?", opts: ["Около $15 млрд", "Около $118 млрд", "Около $900 млрд", "Около $2 млрд"], a: 1 }, { q: "Как Азиатский кризис повлиял на мировые цены на нефть в 1998 году?", opts: ["Цены взлетели до $150", "Цены рухнули из-за падения спроса на энергию в Азии", "Цены никак не изменились", "Нефть перестали торговать за доллары"], a: 1 }, { q: "Какой ключевой макроэкономический урок извлекли центробанки Азии после 1998 года?", opts: ["Отказаться от резервов", "Накапливать крупные золотовалютные резервы и перейти к плавающему курсу", "Запретить иностранные банки", "Привязать валюты к золоту"], a: 1 }, { q: "Что такое «несоответствие валют и сроков» (double mismatch) в банковском секторе Азии 90-х?", opts: ["Брали длинные кредиты в местной валюте", "Занимали краткосрочно в долларах, а кредитовали долгосрочно в местной валюте", "Хранили золото в чужих банках", "Печатали купюры разного номинала"], a: 1 }, { q: "Какая азиатская валюта выдержала атаки спекулянтов в 1997–1998 гг. и сохранила привязку к доллару?", opts: ["Гонконгский доллар", "Тайский бат", "Индонезийская рупия", "Южнокорейская вона"], a: 0 }, { q: "Какая страна региона избежала девальвации во многом благодаря закрытому счету капитала?", opts: ["Китай (юань)", "Таиланд", "Южная Корея", "Филиппины"], a: 0 }, { q: "В каком году была запущена «Чиангмайская инициатива» — сеть валютных свопов стран АСЕАН+3 для защиты от новых кризисов?", opts: ["1997", "2000", "2008", "2015"], a: 1 }
+];
+const TIME_LIMIT = 12.0;
+let currentIdx = 0;
+let timerInterval = null;
+let timeLeft = TIME_LIMIT;
+let gameStartTime = 0;
+let playerName = "";
+let secretTaps = 0;
+window.onload = () => { let savedState = null;
+try { savedState = localStorage.getItem("asia_crisis_97_state");
+}
+catch (e) {}
+if (savedState) { const data = JSON.parse(savedState);
+if (data.status === "dead") { showDeadScreen(data.name, data.score, data.reason, data.correctText);
+}
+else if (data.status === "win") { showWinScreen(data.name, data.totalTime);
+}
+}
+};
+function switchScreen(id) { document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+function startGame() { const input = document.getElementById("player-name").value.trim();
+if (!input) { const f = document.getElementById("player-name");
+f.placeholder = "Сначала введи имя!";
+f.focus();
+return;
+}
+playerName = input;
+currentIdx = 0;
+gameStartTime = performance.now();
+switchScreen("game-screen");
+loadQuestion();
+}
+function loadQuestion() { clearInterval(timerInterval);
+const item = questions[currentIdx];
+document.getElementById("q-counter").textContent = `Вопрос ${currentIdx + 1}
+/ ${questions.length}`;
+const lvlBadge = document.getElementById("lvl-badge");
+if (currentIdx < 10) { lvlBadge.textContent = "Разминка";
+lvlBadge.className = "level-tag lvl-1";
+}
+else if (currentIdx < 20) { lvlBadge.textContent = "Средний";
+lvlBadge.className = "level-tag lvl-2";
+}
+else { lvlBadge.textContent = "Хардкор";
+lvlBadge.className = "level-tag lvl-3";
+}
+document.getElementById("question-text").textContent = item.q;
+const optBox = document.getElementById("options-box");
+optBox.innerHTML = "";
+item.opts.map((o, i) => [o, i]).sort(() => Math.random() - 0.5).forEach(([optText, idx]) => { const btn = document.createElement("button");
+btn.className = "opt-btn";
+btn.textContent = optText;
+btn.onclick = () => checkAnswer(idx);
+optBox.appendChild(btn);
+});
+timeLeft = TIME_LIMIT;
+updateTimerUI();
+const stepStart = performance.now();
+timerInterval = setInterval(() => { const elapsed = (performance.now() - stepStart) / 1000;
+timeLeft = Math.max(0, TIME_LIMIT - elapsed);
+updateTimerUI();
+if (timeLeft <= 0) { clearInterval(timerInterval);
+eliminatePlayer("Время вышло! Вы не успели ответить.", item.opts[item.a]);
+}
+}, 50);
+}
+function updateTimerUI() { document.getElementById("time-num").textContent = timeLeft.toFixed(1) + "с";
+const pct = (timeLeft / TIME_LIMIT) * 100;
+const bar = document.getElementById("timer-bar");
+bar.style.width = pct + "%";
+if (timeLeft <= 3.5) { bar.style.backgroundColor = "#ef4444";
+}
+else if (timeLeft <= 6.5) { bar.style.backgroundColor = "#f59e0b";
+}
+else { bar.style.backgroundColor = "#3b82f6";
+}
+}
+function checkAnswer(selectedIdx) { clearInterval(timerInterval);
+const item = questions[currentIdx];
+if (selectedIdx === item.a) { currentIdx++;
+if (currentIdx >= questions.length) { const totalSec = ((performance.now() - gameStartTime) / 1000).toFixed(2);
+try { localStorage.setItem("asia_crisis_97_state", JSON.stringify({ status: "win", name: playerName, totalTime: totalSec }));
+}
+catch (e) {}
+showWinScreen(playerName, totalSec);
+}
+else { loadQuestion();
+}
+}
+else { eliminatePlayer("Неверный ответ! Вы покидаете игру.", item.opts[item.a]);
+}
+}
+function eliminatePlayer(reason, correctText) { try { localStorage.setItem("asia_crisis_97_state", JSON.stringify({ status: "dead", name: playerName, score: currentIdx, reason: reason, correctText: correctText }));
+}
+catch (e) {}
+showDeadScreen(playerName, currentIdx, reason, correctText);
+}
+function showDeadScreen(name, score, reason, correctText) { document.getElementById("dead-name").textContent = name;
+document.getElementById("dead-score").textContent = `${score}
+из ${questions.length}`;
+document.getElementById("dead-reason").textContent = reason;
+document.getElementById("dead-correct").textContent = correctText;
+switchScreen("dead-screen");
+}
+function showWinScreen(name, totalTime) { document.getElementById("win-name").textContent = name;
+document.getElementById("win-time").textContent = `${totalTime}
+сек`;
+switchScreen("win-screen");
+}
+function secretReset() { secretTaps++;
+if (secretTaps >= 5) { try { localStorage.removeItem("asia_crisis_97_state");
+}
+catch (e) {}
+location.reload();
+}
+}
+</script>
+<script src="config.js"></script>
+<script>
+(() => {
+const pid = "p" + Math.random().toString(36).slice(2, 9);
+let t0 = 0;
+function send(status, extra) {
+  if (typeof DB_URL === "undefined" || DB_URL.includes("ВСТАВЬ")) return;
+  const q = (typeof currentIdx === "number") ? currentIdx : 0;
+  const body = Object.assign({ name: playerName, status, score: q, t: Date.now() / 1000 - t0, ts: Date.now() }, extra || {});
+  fetch(DB_URL.replace(/\/$/, "") + "/players/" + pid + ".json", { method: "PUT", body: JSON.stringify(body) }).catch(() => {});
+}
+const s = startGame, l = loadQuestion, d = showDeadScreen, w = showWinScreen;
+window.startGame = () => { s(); if (document.getElementById("game-screen").classList.contains("active")) { t0 = Date.now() / 1000; send("alive"); } };
+window.loadQuestion = () => { l(); send("alive"); };
+window.showDeadScreen = (...a) => { d(...a); send("dead", { score: a[1] }); };
+window.showWinScreen = (...a) => { w(...a); send("win", { score: questions.length, t: parseFloat(a[1]) }); };
+})();
+</script>
+</body>
+</html>

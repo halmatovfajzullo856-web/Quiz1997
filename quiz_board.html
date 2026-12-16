@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Табло: Выжить в 1997</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8}
+@media (prefers-color-scheme: light){:root{--bg:#f1f5f9;--card:#fff;--text:#0f172a;--muted:#475569}}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding:20px;max-width:900px;margin:auto}
+h1{font-size:clamp(24px,4vw,40px);margin-bottom:14px}
+.stats{display:flex;gap:12px;margin-bottom:18px}
+.stat{flex:1;background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:clamp(28px,6vw,52px)}
+.stat span{color:var(--muted);font-size:14px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:clamp(16px,2.6vw,24px)}
+.pl{width:48px;font-weight:800}.nm{flex:1;font-weight:700}.sc{color:var(--muted);font-size:.8em}
+.win{border-left:6px solid #fbbf24}.alive{border-left:6px solid #3b82f6}.dead{border-left:6px solid #ef4444;opacity:.55}
+button{margin-top:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--muted);background:var(--card);color:var(--text)}
+</style></head><body>
+<h1>🏆 Выжить в 1997: табло</h1>
+<div class="stats"><div class="stat"><b id="a">0</b><span>в игре</span></div><div class="stat"><b id="d">0</b><span>выбыло</span></div><div class="stat"><b id="w">0</b><span>прошли всё</span></div></div>
+<div id="list"></div>
+<button id="reset">Обнулить табло (новая игра)</button>
+<script>const DB_URL = "https://project-2356607051002527614-default-rtdb.asia-southeast1.firebasedatabase.app";</script>
+<script>
+const url=()=>DB_URL.replace(/\/$/,"")+"/players.json";
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+async function tick(){
+ try{
+  const data=await (await fetch(url())).json()||{};
+  const p=Object.values(data);
+  const rank=(x)=>x.status==="win"?0:x.status==="alive"?1:2;
+  p.sort((x,y)=>rank(x)-rank(y)||(x.status==="win"?x.t-y.t:y.score-x.score||x.t-y.t));
+  a.textContent=p.filter(x=>x.status==="alive").length;
+  d.textContent=p.filter(x=>x.status==="dead").length;
+  w.textContent=p.filter(x=>x.status==="win").length;
+  list.innerHTML=p.map((x,i)=>`<div class="row ${x.status}"><span class="pl">${x.status==="dead"?"💀":i+1}</span><span class="nm">${esc(x.name)}</span><span class="sc">${x.status==="win"?"32/32 • "+x.t.toFixed(1)+" с":x.status==="alive"?"отвечает: "+x.score+"/32":"выбыл на "+(x.score+1)+" вопросе"}</span></div>`).join("");
+ }catch(e){list.textContent="Нет связи с базой: "+e.message}
+}
+reset.onclick=async()=>{if(confirm("Удалить всех игроков с табло?")){await fetch(url(),{method:"DELETE"});tick()}};
+tick();setInterval(tick,2000);
+</script></body></html>
